@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.15.2 — 2026-12-14
+- Added instant browser fallback (`https://app.praxiscad.com` + `https://relay.praxiscad.com/mcp`) for users without the desktop app installed, while keeping the local desktop app as Priority 1.
+- Uses server-signed 8-hour session tokens (`POST https://relay.praxiscad.com/session`) with models and STEP/STL/3MF/OBJ exports staying on the user's device.
+
 ## v0.15.1 — 2026-10-30
 - STEP docs updated: import notices grouped as info or warning, hidden bodies skipped, STEP length units read, assembly placements and repeated instances shown in the imported view, faceted STEP solids import as exact planar solids, and assembly STEP export includes imported components with a warning for parts that cannot be exported.
 

@@ -64,6 +64,12 @@ AI assistant how to use it well:
 The PraxisCAD MCP server already sends core instructions to every client, so this repository is
 optional — it makes results better (design rules, workflows, worked examples).
 
+## Instant Browser Mode (No Install Needed)
+PraxisCAD is **local-first** — always prefer the desktop app when installed for full assemblies, 2D drawings, and unlimited offline work. If you want to try AI CAD immediately without installing:
+1. Open **[app.praxiscad.com](https://app.praxiscad.com)** in your browser and click **Connect AI** (bottom-right) to generate a unique, server-signed 8-hour **Session Key** / **MCP URL**.
+2. Connect your AI assistant to **`https://relay.praxiscad.com/mcp`** (or paste your copied MCP URL).
+3. For AI agents with a built-in browser, the skill automatically calls `POST https://relay.praxiscad.com/session`, opens the signed `web_url`, and models live. All geometry and STEP/STL/3MF/OBJ exports stay private on your device.
+
 ## Beta and first launch
 
 > **Beta.** PraxisCAD is in beta: expect rough edges, and please report anything odd.
