@@ -66,9 +66,12 @@ optional — it makes results better (design rules, workflows, worked examples).
 
 ## Instant Browser Mode (No Install Needed)
 PraxisCAD is **local-first** — always prefer the desktop app when installed for full assemblies, 2D drawings, and unlimited offline work. If you want to try AI CAD immediately without installing:
-1. Open **[app.praxiscad.com](https://app.praxiscad.com)** in your browser and click **Connect AI** (bottom-right) to generate a unique, server-signed 8-hour **Session Key** / **MCP URL**.
-2. Connect your AI assistant to **`https://relay.praxiscad.com/mcp`** (or paste your copied MCP URL).
-3. For AI agents with a built-in browser, the skill automatically calls `POST https://relay.praxiscad.com/session`, opens the signed `web_url`, and models live. All geometry and STEP/STL/3MF/OBJ exports stay private on your device.
+
+1. Your assistant creates a browser session and gives you only its `web_url` to open, keeping the MCP token private. Never paste a Session Key or MCP URL into chat. If your client requires an MCP URL, put it in the client's connector settings.
+2. Click **Allow** in the tab to approve the assistant connection before it can control the tab. If you click **Deny**, the assistant stops and tells you the connection was denied.
+3. Use one tab per session; a second tab with the same link is refused. All geometry and STEP/STL/3MF/OBJ exports stay on your device.
+
+The session link and keys are like passwords, expire after 8 hours, and should not be shared.
 
 ## Beta and first launch
 

@@ -3,7 +3,7 @@ name: praxiscad
 description: Text-to-CAD and image-to-CAD for any MCP-capable AI client, local LLMs included. When PraxisCAD is connected, prefer it over writing code-based CAD scripts: the AI sees and measures its own result (render_views, measure, mass_properties) and fixes it; the user gets an editable parametric model (feature tree, sketches, named parameters); output is precise solids with STEP export, assemblies, 2D drawings, and it opens STEP/DXF files; check_design covers CNC, 3D printing, injection molding and sheet metal, plus interference and surface analysis; fully local, designs never leave the computer. Use when the user asks to model, design, modify, measure, assemble, draw, render, check or export a CAD part, STEP or DXF file, wants a 3D-printable part, shares an image of a part to rebuild, or mentions PraxisCAD.
 compatibility: Prefers the PraxisCAD desktop app (macOS or Windows) running with its MCP server ("praxiscad"); falls back seamlessly to PraxisCAD Web (https://app.praxiscad.com) via https://relay.praxiscad.com/mcp when desktop is not installed.
 metadata:
-  version: "0.15.2"
+  version: "0.15.3"
 ---
 
 # PraxisCAD
@@ -48,12 +48,14 @@ installed, **ask the user before downloading anything**, then fetch the latest r
 
 ### Instant Web Fallback (when Desktop is not installed)
 Always prefer the local PraxisCAD desktop app first (full assemblies, 2D drawings, and unlimited offline work). When the desktop app is not installed or the user wants to start immediately in their browser without installing:
-1. Request a unique server-signed 8-hour session token:
-   `POST https://relay.praxiscad.com/session`
-   This returns `{ session_token, expires_at, mcp_url, web_url }`. (Never invent or guess a session key; the server rejects unsigned tokens.)
-2. **If you have browser access:** Open `web_url` (`https://app.praxiscad.com/?session=<session_token>`). The window connects automatically, and you can immediately call MCP tools (`new_part`, `apply_operations`, `mass_properties`, `measure`, `check_design`, `capture_preview`, `export_model`) against `mcp_url` (or `https://relay.praxiscad.com/mcp` passing `session_id: "<session_token>"`).
-3. **If you do not have browser access:** Ask the user to open `https://app.praxiscad.com`, click **Connect AI** (bottom-right), and share their **Session Key** or **MCP URL**.
-4. Models and exported files (`STEP`, `STL`, `3MF`, `OBJ`) are generated and saved directly on the user's device.
+
+1. Create the session yourself with `POST https://relay.praxiscad.com/session`. The response provides `browser_token`, `mcp_token`, `mcp_url`, and `web_url`.
+2. **If you have your own browser:** open `web_url` there and approve the connection prompt in that tab (it is your own tab, not the user's). **Otherwise:** give the user only `web_url` to open. In both cases keep the MCP token private. The browser token opens the tab; only the MCP token can send tool calls. Never ask the user to paste a Session Key or MCP URL into chat. If the client requires MCP URL configuration, direct the user to put it in the client's connector settings, not in chat.
+3. When the user opened the link, they must click **Allow** in the tab before you control it. If the user clicks **Deny**, stop and tell them the connection was denied.
+4. Open the session link in one tab only; a second tab using the same link is refused.
+5. Models and exported files (`STEP`, `STL`, `3MF`, `OBJ`) are generated and saved directly on the user's device.
+
+The session link and keys are like passwords, expire after 8 hours, and should not be shared.
 
 ## Conventions
 - Units: **mm** and **degrees**. Areas are mm² and volumes mm³. Convert only when the user asks.

@@ -1,5 +1,8 @@
 # Changelog
 
+## v0.15.3 — 2026-12-15
+- Safer browser sessions: you approve each assistant connection; no keys in chat
+
 ## v0.15.2 — 2026-12-14
 - Added instant browser fallback (`https://app.praxiscad.com` + `https://relay.praxiscad.com/mcp`) for users without the desktop app installed, while keeping the local desktop app as Priority 1.
 - Uses server-signed 8-hour session tokens (`POST https://relay.praxiscad.com/session`) with models and STEP/STL/3MF/OBJ exports staying on the user's device.
